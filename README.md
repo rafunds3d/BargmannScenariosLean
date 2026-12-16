@@ -28,6 +28,8 @@ The Lean code was written by an AI system (Claude, by Anthropic) under the autho
 This is the situation for which the checks below are designed: the proofs need not be trusted, or
 even read. However, the *definitions* and the *statements* should be read (and checked or verified) by a human.
 
+Below, we provide explanations which were significantly inspired by the youtube channel https://www.youtube.com/@AdemB10
+
 ## 1. What the certificate guarantees
 
 Lean is a proof assistant: a program that reads a proof one logical step at a time and rejects
@@ -39,7 +41,7 @@ correct?" by questions that can be answered without reading the proof.
 [`Challenge.lean`](Challenge.lean):
 
 1. There is a complete formal proof of exactly that statement, read with the definitions of
-   [`Bargmann/Defs.lean`](Bargmann/Defs.lean). A tool, `lake comparator`, checks that the
+   [`Defs.lean`](Defs.lean). A tool, `lake comparator`, checks that the
    statement that was proved is identical to the one in `Challenge.lean`, down to every
    definition it mentions.
 2. The proof uses no assumption beyond the three standard axioms of Lean and Mathlib (`propext`,
@@ -66,7 +68,7 @@ correct?" by questions that can be answered without reading the proof.
 
 **Five questions.** The checks are organized around five questions that a non-expert can ask of
 any machine-checked proof. The table gives the short answers,
-[`docs/certificate.pdf`](docs/certificate.pdf) explains each question, and
+[`docs/certificate.pdf`](certificate.pdf) explains each question, and
 [section 7](#7-what-was-run-and-the-results) gives the evidence.
 
 | | Question | Answer for this repository |
@@ -115,11 +117,11 @@ Only two files have to be read. They are written to be read next to the paper.
 
 | File | Lines | Role |
 |---|---|---|
-| [`Bargmann/Defs.lean`](Bargmann/Defs.lean) | 123 | "The words": the 13 definitions used in the statements. |
+| [`Defs.lean`](Defs.lean) | 123 | "The words": the 13 definitions used in the statements. |
 | [`Challenge.lean`](Challenge.lean) | 311 | "The question": the 19 statements, each with a comment that names the result of the paper. Every proof is replaced by `sorry` here, on purpose. |
 
 Nothing else needs to be read. The proofs (about 2 000 lines, in the other files of
-`Bargmann/`) are attached to the statements in `Solution.lean`, and the comparator checks that
+``) are attached to the statements in `Solution.lean`, and the comparator checks that
 `Solution.lean` proves literally the statements of `Challenge.lean`.
 
 ### Step 0. How to read Lean
@@ -150,12 +152,12 @@ The two files use a small part of Lean's notation. This table is enough to read 
 | `{L : Type}`, `[Fintype L]`, `[DecidableEq L]` | "Let `L` be a set"; "`L` is finite"; and a technical condition that every set satisfies (the equality of two elements can be decided). |
 | `:= by sorry` | "Proof omitted". In `Challenge.lean` every proof is omitted on purpose. The proofs are elsewhere, and the comparator checks them. |
 
-### Step 1. The definitions: `Bargmann/Defs.lean`
+### Step 1. The definitions: `Defs.lean`
 
 Read each definition next to the equation of the paper that it formalizes. The question to ask
 is always the same: *is this the object of the paper?*
 
-**The Bargmann invariant** (lines [47–49](Bargmann/Defs.lean#L47-L49), Eq. (3) of the paper).
+**The Bargmann invariant** (lines [47–49](Defs.lean#L47-L49), Eq. (3) of the paper).
 
 ```lean
 def Δ {L : Type} {d : Type*} [Fintype d] [DecidableEq d] (ρ : L → Matrix d d ℂ)
@@ -167,7 +169,7 @@ def Δ {L : Type} {d : Type*} [Fintype d] [DecidableEq d] (ρ : L → Matrix d d
 in the order of the word, and `.trace` takes the trace. So `Δ ρ [a, b, c]` is Tr(ρ_a ρ_b ρ_c).
 The statement `bargmann_examples` confirms this for words of length one, two and three.
 
-**The quantum sets** (lines [54–56](Bargmann/Defs.lean#L54-L56) and [60–62](Bargmann/Defs.lean#L60-L62), Eq. (3)).
+**The quantum sets** (lines [54–56](Defs.lean#L54-L56) and [60–62](Defs.lean#L60-L62), Eq. (3)).
 
 ```lean
 def 𝔔 {L : Type} {ι : Type*} (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -179,10 +181,10 @@ Read: `z` belongs to 𝔔(𝒲) if there exist a finite set `d` (so that the Hil
 and operators `ρ l`, one for each letter, such that every `ρ l` is positive semidefinite and
 every coordinate `z i` is the Bargmann invariant of the word `𝒲 i`. Check that nothing more is
 required, and that the dimension is not fixed. The definition of `𝔅` is the same with one more
-condition, `(ρ l).trace = 1`. The set `𝔅dim 𝒲 n` (lines [65–67](Bargmann/Defs.lean#L65-L67)) is 𝔅⁽ⁿ⁾(𝒲) of App. D: the
+condition, `(ρ l).trace = 1`. The set `𝔅dim 𝒲 n` (lines [65–67](Defs.lean#L65-L67)) is 𝔅⁽ⁿ⁾(𝒲) of App. D: the
 same with matrices of size `n`.
 
-**The incoherent set** (lines [73–77](Bargmann/Defs.lean#L73-L77), Eq. (6)).
+**The incoherent set** (lines [73–77](Defs.lean#L73-L77), Eq. (6)).
 
 ```lean
 def ℑ {L : Type} {ι : Type*} (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -199,9 +201,9 @@ for all letters: the states are diagonal in one common basis. Second, the size o
 constrained. The statement `incoherent_definition` proves that this set is the one given by the
 formula of Eq. (6).
 
-**The hull** (line [80](Bargmann/Defs.lean#L80)). `ℌ 𝒲` is `convexHull ℝ (ℑ 𝒲)`: the convex hull of ℑ(𝒲).
+**The hull** (line [80](Defs.lean#L80)). `ℌ 𝒲` is `convexHull ℝ (ℑ 𝒲)`: the convex hull of ℑ(𝒲).
 
-**The polytope of equal-output probabilities** (lines [86–90](Bargmann/Defs.lean#L86-L90), Eqs. (8) and (C1)).
+**The polytope of equal-output probabilities** (lines [86–90](Defs.lean#L86-L90), Eqs. (8) and (C1)).
 
 ```lean
 def ℭ {L : Type} {ι : Type*} [Fintype L] [DecidableEq L] (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -218,7 +220,7 @@ letters of the word `𝒲 i`. An assignment `α` is a joint outcome of the rando
 (M_ℓ)_{ℓ ∈ L}, and `q` is their joint distribution, so that `z i` is
 p(M_{ℓ₁} = ⋯ = M_{ℓₘ}).
 
-**The vertices** (lines [96–97](Bargmann/Defs.lean#L96-L97) and [100](Bargmann/Defs.lean#L100), Theorem 1).
+**The vertices** (lines [96–97](Defs.lean#L96-L97) and [100](Defs.lean#L100), Theorem 1).
 
 ```lean
 def vπ {L : Type} {ι : Type*} (𝒲 : ι → List L) (π : Setoid L) : ι → ℂ :=
@@ -233,10 +235,10 @@ letters lie in a single block, and 0 on the others. `V 𝒲` is the set of all t
 
 | Lines | Lean | Paper | What to check |
 |---|---|---|---|
-| [104–105](Bargmann/Defs.lean#L104-L105) | `F ρ σ` | F(ρ,σ) = −Tr(ρσ) + Tr(ρ²σ) + Tr(ρσ²) − Tr(ρσρσ), App. E | The four traces and their signs. |
-| [114](Bargmann/Defs.lean#L114) | `W_11_12_22` | 𝒲 = {(1,1),(1,2),(2,2)}, App. C | The three words, in this order, with the letters 1, 2 written `0`, `1`. |
-| [117](Bargmann/Defs.lean#L117) | `W_1212_1122` | 𝒲 = {(1,2,1,2),(1,1,2,2)}, App. D | `z 0` is x = z₁₂₁₂ and `z 1` is y = z₁₁₂₂. |
-| [120–121](Bargmann/Defs.lean#L120-L121) | `W_six` | The six-word scenario of App. C | The six words, in the order 1212, 1122, 1313, 1133, 2323, 2233. |
+| [104–105](Defs.lean#L104-L105) | `F ρ σ` | F(ρ,σ) = −Tr(ρσ) + Tr(ρ²σ) + Tr(ρσ²) − Tr(ρσρσ), App. E | The four traces and their signs. |
+| [114](Defs.lean#L114) | `W_11_12_22` | 𝒲 = {(1,1),(1,2),(2,2)}, App. C | The three words, in this order, with the letters 1, 2 written `0`, `1`. |
+| [117](Defs.lean#L117) | `W_1212_1122` | 𝒲 = {(1,2,1,2),(1,1,2,2)}, App. D | `z 0` is x = z₁₂₁₂ and `z 1` is y = z₁₁₂₂. |
+| [120–121](Defs.lean#L120-L121) | `W_six` | The six-word scenario of App. C | The six words, in the order 1212, 1122, 1313, 1133, 2323, 2233. |
 
 **Three modelling choices** to keep in mind while reading
 (see also [section 4.4](#44-differences-in-the-way-the-statements-are-modelled)):
@@ -316,7 +318,7 @@ states.
 2. Run `./verify.sh` ([section 6](#6-how-to-run-the-checks-yourself)), or open
    [`logs/verification.log`](logs/verification.log). The log starts with the SHA-256 hashes of
    the checked files. Compare them with the output of
-   `sha256sum Challenge.lean Bargmann/Defs.lean` on your copy.
+   `sha256sum Challenge.lean Defs.lean` on your copy.
 3. In the log, look for the line `Your solution is okay!` and for
    `exit code of 'lake comparator --paranoid': 0`. Part 2 of the log lists the axioms used by
    each statement.
@@ -326,7 +328,7 @@ states.
 This section compares each formal proof with the proof written in the paper (version of
 29 November 2026). The comparison was made by reading the two side by side. It is not something a
 machine can certify, and it does not affect what is certified. The header comment of each file of
-`Bargmann/` gives the correspondence in more detail, lemma by lemma.
+`` gives the correspondence in more detail, lemma by lemma.
 
 ### 4.1 Summary
 
@@ -352,14 +354,14 @@ machine can certify, and it does not affect what is certified. The header commen
 
 ### 4.2 Every difference, result by result
 
-**Eq. (7), the chain of hulls** (`hull_chain`; file `Bargmann/Chain.lean`).
+**Eq. (7), the chain of hulls** (`hull_chain`; file `Chain.lean`).
 Same argument as in the main text: incoherent states are normalized states, normalized states are
 positive operators, and convex hulls preserve inclusions.
 
 * *Difference.* One verification is added: U diag(p) U† is positive semidefinite and has unit
   trace when p is a probability distribution. The paper takes this as evident.
 
-**App. A, convex cone** (`appA_convex_cone`; `Bargmann/Geometry.lean`).
+**App. A, convex cone** (`appA_convex_cone`; `Geometry.lean`).
 Same constructions: ϱ_ℓ = α^{1/m} ρ_ℓ ⊕ (1−α)^{1/m} σ_ℓ for convexity, and λ^{1/m} ρ_ℓ for the
 cone property.
 
@@ -368,7 +370,7 @@ cone property.
   proved. The claim 0 ∈ 𝔔(𝒲), which the paper states without proof, is realized by the zero
   operators.
 
-**App. A, pointed cone** (`appA_pointed`; `Bargmann/Geometry.lean`, `Bargmann/Spectral.lean`).
+**App. A, pointed cone** (`appA_pointed`; `Geometry.lean`, `Spectral.lean`).
 Same argument through the spectrum: Tr(ρ_ℓᵐ) = ∑ λᵐ over the eigenvalues λ ≥ 0 of ρ_ℓ, which is
 nonnegative, and which vanishes only if ρ_ℓ = 0.
 
@@ -378,18 +380,18 @@ nonnegative, and which vanishes only if ρ_ℓ = 0.
   z_(ℓ,…,ℓ) = Tr(ρ_ℓᵐ) = 0 for each ℓ, hence ρ_ℓ = 0 for each ℓ, hence z = 0. The idea is the
   same. No sum over the letters is formed, so the set of letters need not be finite.
 
-**App. B, star-shapedness** (`appB_star_shaped`; `Bargmann/Geometry.lean`).
+**App. B, star-shapedness** (`appB_star_shaped`; `Geometry.lean`).
 Same construction: ϱ_ℓ = ν^{1/m} ρ_ℓ ⊕ (1−ν^{1/m}) |ℓ⟩⟨ℓ|.
 
 * *Differences.* None in the argument. The claim 0 ∈ 𝔅(𝒲), which the paper notes without proof,
   is realized by the basis states ρ_ℓ = |ℓ⟩⟨ℓ|.
 
-**App. B, Hadamard products** (`appB_hadamard`; `Bargmann/Geometry.lean`).
+**App. B, Hadamard products** (`appB_hadamard`; `Geometry.lean`).
 Same construction: ϱ_ℓ = ρ_ℓ ⊗ σ_ℓ, with Tr ∏(ρ_{ℓᵢ} ⊗ σ_{ℓᵢ}) = Tr ∏ρ_{ℓᵢ} · Tr ∏σ_{ℓᵢ}.
 
 * *Differences.* None.
 
-**Theorem 1** (`thm_main`; `Bargmann/Basic.lean`, `Bargmann/MainTheorem.lean`).
+**Theorem 1** (`thm_main`; `Basic.lean`, `MainTheorem.lean`).
 The Lean proof follows the written proof step by step.
 
 1. ℭ(𝒲) is convex: the mixture of two joint distributions, supported on two disjoint copies
@@ -422,7 +424,7 @@ extreme points.
 
 * *Differences.* None beyond (b) and (c).
 
-**Proposition 2** (`prop_uniform_multiplicity`; `Bargmann/RepeatedLetters.lean`).
+**Proposition 2** (`prop_uniform_multiplicity`; `RepeatedLetters.lean`).
 Same construction: the enlarged alphabet Λ ⊔ {⋆_ℓ : ℓ ∈ L}, the distributions
 q^(ℓ)_λ = (p^(ℓ)_λ)^{k_ℓ} with the remaining mass on ⋆_ℓ, and independent random variables with
 these laws. Words of length one are treated separately, as in the paper.
@@ -431,7 +433,7 @@ these laws. Words of length one are treated separately, as in the paper.
   paper states, is proved.
 
 **App. C, the relaxation ℌ(𝒲) ⊆ ℭ(𝒲_split)** (`split_relaxation`, `split_exists`;
-`Bargmann/RepeatedLetters.lean`, `Bargmann/Split.lean`).
+`RepeatedLetters.lean`, `Split.lean`).
 Same argument: independent random variables M_(ℓ,j) with law p^(ℓ), and the convexity of
 ℭ(𝒲_split).
 
@@ -443,7 +445,7 @@ Same argument: independent random variables M_(ℓ,j) with law p^(ℓ), and the 
   both facts for granted. A bound N on the lengths of the words is assumed, so that the new
   alphabet is finite.
 
-**App. C, the midpoint example** (`midpoint_example`; `Bargmann/Examples.lean`).
+**App. C, the midpoint example** (`midpoint_example`; `Examples.lean`).
 (1,½,1) ∈ ℌ(𝒲) is proved as in the paper: it is the midpoint of the incoherent points (1,0,1)
 and (1,1,1).
 
@@ -452,7 +454,7 @@ and (1,1,1).
   ∑_λ (p_λ)² = 1 forces a probability distribution to be a point mass, so that
   z₁₂ = ∑_λ p^(1)_λ p^(2)_λ would be 0 or 1.
 
-**App. C, the six-word example** (`six_word_example`; `Bargmann/Examples.lean`).
+**App. C, the six-word example** (`six_word_example`; `Examples.lean`).
 ℌ(𝒲) = ℭ(𝒲) by Proposition 2 with k_ℓ = 2, as in the paper.
 
 * *Difference (a), the vertices.* The paper starts from the 2⁶ points with entries 0/1 and
@@ -464,8 +466,8 @@ and (1,1,1).
 * *Difference (b).* The paper states the inequalities and the equalities without proof. Here
   they are checked on the five vertices and extended to the polytope by convexity.
 
-**App. D, the inclusion "⊆" of Eq. (D1)** (`appD_quantum_set`; `Bargmann/AppD.lean`,
-`Bargmann/Spectral.lean`).
+**App. D, the inclusion "⊆" of Eq. (D1)** (`appD_quantum_set`; `AppD.lean`,
+`Spectral.lean`).
 The Lean proof follows the first derivation of the paper step by step.
 
 1. Pass to the eigenbasis of ρ₁: ρ₁ = diag(λ) with 0 ≤ λᵢ ≤ 1, and σ is ρ₂ in that basis.
@@ -493,7 +495,7 @@ The Schur product theorem and the Cauchy–Schwarz inequality are those of Mathl
   counterpart. Its conclusion is the case d = 2 of the inclusion above, which is proved in every
   dimension.
 
-**App. D, the inclusion "⊇" and 𝔅(𝒲) = 𝔅⁽²⁾(𝒲)** (`appD_quantum_set`; `Bargmann/AppD.lean`).
+**App. D, the inclusion "⊇" and 𝔅(𝒲) = 𝔅⁽²⁾(𝒲)** (`appD_quantum_set`; `AppD.lean`).
 The states are those of the paper: ρ₁ = |0⟩⟨0| and a real qubit state ρ₂.
 
 * *Difference.* The paper writes ρ₂ = ½(𝟙 + s sin θ X + s cos θ Z) and argues that, for fixed
@@ -503,7 +505,7 @@ The states are those of the paper: ρ₁ = |0⟩⟨0| and a real qubit state ρ�
   that this matrix is positive semidefinite, which in the paper is the condition s ≤ 1. The
   argument "y takes every value" is replaced by this explicit choice.
 
-**App. D, 𝔔(𝒲) = Cone[𝔅(𝒲)]** (`appD_quantum_set`; `Bargmann/AppD.lean`).
+**App. D, 𝔔(𝒲) = Cone[𝔅(𝒲)]** (`appD_quantum_set`; `AppD.lean`).
 Same argument: rescale each operator by its trace, and if a trace vanishes both invariants
 vanish.
 
@@ -511,7 +513,7 @@ vanish.
   zero, and the converse inclusion, which "holds trivially" in the paper, are proved.
 
 **App. E, validity of the fourth-order inequality on ℌ(𝒲)** (`appE_valid_on_hull`;
-`Bargmann/AppE.lean`).
+`AppE.lean`).
 Same argument: the words are simple, so ℌ(𝒲) = ℭ(𝒲) = conv{v_π} by Theorem 1, and the
 inequality holds on this polytope.
 
@@ -523,11 +525,11 @@ inequality holds on this polytope.
 * *Statement.* The Lean statement holds for every simple-word scenario that contains the four
   words, not only for the scenario of the main text.
 
-**App. E, the functional F** (`appE_functional`; `Bargmann/AppE.lean`).
+**App. E, the functional F** (`appE_functional`; `AppE.lean`).
 The paper states without proof that the left-hand side of the inequality is F(ρ,σ) for tuples
 (ρ,ρ,σ,σ). The Lean proof is the direct substitution, with Tr(ρσρ) = Tr(ρ²σ).
 
-**Proposition 4** (`prop_fourth_order`; `Bargmann/AppE.lean`, `Bargmann/Spectral.lean`).
+**Proposition 4** (`prop_fourth_order`; `AppE.lean`, `Spectral.lean`).
 Same computation: in the eigenbasis of ρ, with sᵢ = σᵢᵢ and μ = Tr(ρσ), the entries of σ satisfy
 the bound |σᵢⱼ|² ≤ sᵢ sⱼ, hence F ≤ Tr(σρ²) − μ² ≤ Tr(σρ) − μ² = μ(1−μ) ≤ 1/4.
 
@@ -535,7 +537,7 @@ the bound |σᵢⱼ|² ≤ sᵢ sⱼ, hence F ≤ Tr(σρ²) − μ² ≤ Tr(σ�
   i = j and the rest, and bounds the off-diagonal terms. The Lean proof bounds all the terms at
   once by |σᵢⱼ|² ≤ sᵢ sⱼ, which is an equality for i = j. The resulting bound is the same.
 * *A note on the comments in the code.* The comments on Proposition 4 in `Challenge.lean`,
-  `Solution.lean` and `Bargmann/AppE.lean` name a second difference: a reduction to pure ρ that
+  `Solution.lean` and `AppE.lean` name a second difference: a reduction to pure ρ that
   the written proof announces and that the Lean proof does not make. They refer to an earlier
   draft, whose proof opened with "take ρ pure without loss of generality". The paper does not
   contain this sentence: its proof treats an arbitrary state ρ, as the Lean proof does. The
@@ -545,12 +547,12 @@ the bound |σᵢⱼ|² ≤ sᵢ sⱼ, hence F ≤ Tr(σρ²) − μ² ≤ Tr(σ�
   the paper uses without proof are proved: |σᵢⱼ|² ≤ sᵢ sⱼ for a positive semidefinite σ, ρ² ≤ ρ
   for a state, and Tr(XY) ≥ 0 for positive semidefinite X and Y.
 
-**Proposition 4, equality** (`prop_fourth_order_equality`; `Bargmann/AppE.lean`).
+**Proposition 4, equality** (`prop_fourth_order_equality`; `AppE.lean`).
 The paper states the equality case without proof. The Lean proof is a direct computation with
 2×2 matrices.
 
 **The two checks of the definitions** (`bargmann_examples`, `incoherent_definition`;
-`Bargmann/Basic.lean`).
+`Basic.lean`).
 There is nothing to compare. The first unfolds the definition of Δ. The second is the formula of
 Eq. (6), which the paper gives with the definition of ℑ(𝒲), without proof.
 
@@ -579,7 +581,7 @@ Eq. (6), which the paper gives with the definition of ℑ(𝒲), without proof.
 
 *Steps that the written proofs use without proof.* They are proved in the library. They are
 checked by the same kernels as everything else, but their statements are in the files of
-`Bargmann/`, not in `Challenge.lean`.
+``, not in `Challenge.lean`.
 
 | Step | Where the paper uses it | Lemma of the library |
 |---|---|---|
@@ -697,7 +699,7 @@ compiled files had been added. Please repeat them on your own machine before rel
 | Question | Check | Result | Evidence |
 |---|---|---|---|
 | 1. The assumptions | The axioms used by each of the 19 statements, and by each of the 123 theorems and lemmas of the library. | Only `propext`, `Quot.sound`, `Classical.choice`. No `sorry`, no added axiom. | [`logs/verification.log`](logs/verification.log) (part 2), [`logs/library_axioms.log`](logs/library_axioms.log) |
-| 2. The words | All definitions used by the statements are in one file. Two statements test the definitions against the formulas of the paper. | To be read by a human: [step 1](#step-1-the-definitions-bargmanndefslean). | [`Bargmann/Defs.lean`](Bargmann/Defs.lean) |
+| 2. The words | All definitions used by the statements are in one file. Two statements test the definitions against the formulas of the paper. | To be read by a human: [step 1](#step-1-the-definitions-bargmanndefslean). | [`Defs.lean`](Defs.lean) |
 | 3. The question | `lake comparator`: the theorems of `Solution.lean` are identical to those of `Challenge.lean`, including the definitions they use; only the three axioms; the proofs are accepted. | "Your solution is okay!", exit code 0. To be read by a human: [step 2](#step-2-the-statements-challengelean). | [`logs/verification.log`](logs/verification.log) (part 1) |
 | 3′. Testing the test | Three deliberately wrong copies of `Solution.lean`: a changed hypothesis, a proof replaced by `sorry`, and a definition silently replaced by another one. | All three are rejected. | [`logs/negative_tests.log`](logs/negative_tests.log) |
 | 4. The run | One script, pinned versions, a sandbox, and the hashes of the checked files in the log. | Log included. | [`verify.sh`](verify.sh), [`logs/verification.log`](logs/verification.log) |
@@ -720,10 +722,10 @@ Two more runs go beyond the 19 statements.
 
 | Path | Content |
 |---|---|
-| `Bargmann/Defs.lean` | The definitions (to be read). |
+| `Defs.lean` | The definitions (to be read). |
 | `Challenge.lean` | The 19 statements without proofs (to be read). |
 | `Solution.lean` | The same statements, each proved in a line or two from the theorems of the library (generated). |
-| `Bargmann/*.lean`, `Bargmann.lean` | The proofs. `Basic`, `Chain`, `MainTheorem`, `RepeatedLetters`, `Split` and `Examples` cover the main text and App. C; `Geometry` covers App. A and B; `Spectral`, `AppD` and `AppE` cover App. D and E. The header of each file relates it to the written proofs. |
+| `*.lean`, `Bargmann.lean` | The proofs. `Basic`, `Chain`, `MainTheorem`, `RepeatedLetters`, `Split` and `Examples` cover the main text and App. C; `Geometry` covers App. A and B; `Spectral`, `AppD` and `AppE` cover App. D and E. The header of each file relates it to the written proofs. |
 | `comparator.json` | What `lake comparator` checks: the 19 theorem names and the three permitted axioms. |
 | `verify.sh`, `scripts/` | The verification script, the negative tests, the axiom list and the kernel replay of the whole library, the toy example, and the generator of `Solution.lean`. |
 | `logs/` | The logs of the runs of 29 November 2026 on the present files. |
@@ -736,7 +738,7 @@ Two more runs go beyond the 19 statements.
 * That Lean's logic, with the three axioms, is consistent.
 * That no bug is shared by all the kernels, or sits in the export and comparison tools, the
   compilers, or the hardware.
-* That `Bargmann/Defs.lean` and `Challenge.lean` say what the paper says. This is the human part,
+* That `Defs.lean` and `Challenge.lean` say what the paper says. This is the human part,
   and [section 3](#3-step-by-step-the-lines-a-human-must-check) is the guide to it.
 
 The scope is limited to the statements of [section 2](#2-the-results-that-are-covered), which
