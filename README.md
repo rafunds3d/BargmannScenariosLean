@@ -1,38 +1,32 @@
 # Lean 4 certificate for "Bargmann Scenarios"
 
 This repository contains machine-checked proofs of the results proved in the appendices of the
-paper
+arXiv paper
 
 > Rafael Wagner, *Bargmann Scenarios*, [arXiv:2604.18833](https://arxiv.org/abs/2604.18833) (2026),
 
-and of the chain of inclusions of its Eq. (7). The proofs are written in the proof assistant
+The proofs are written in the proof assistant
 [Lean 4](https://lean-lang.org) with its mathematical library
-[Mathlib](https://github.com/leanprover-community/mathlib4). They cover Theorem 1, Propositions 2
-and 4, Appendices A, B, D and E, and the worked examples of Appendix C, in 19
-formal statements.
+[Mathlib](https://github.com/leanprover-community/mathlib4). 
 
-This page is written for readers who have never used a proof assistant.
+This page is written for readers who have never used a proof assistant. The full Lean-formalized code was generated with Claude's Fable 5.2. Below we provide detailed explanations on aspects of the Lean prover:
 
-| Section | The question it answers |
+| Section | Content |
 |---|---|
-| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | What do I gain from a machine-checked proof, and what does it not tell me? |
-| [2. The results that are covered](#2-the-results-that-are-covered) | Which results of the paper have a formal statement, and where is it? |
-| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | What do I have to read, and how do I read it? |
-| [4. Lean proofs and written proofs](#4-lean-proofs-and-written-proofs) | Do the formal proofs follow the proofs of the paper? Where do they differ? Which claims does the paper state without proof that are proved here? |
-| [5. What is not covered](#5-what-is-not-covered) | Which statements of the paper have no formal counterpart? |
-| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | How do I repeat the verification on my own machine? |
-| [7. What was run, and the results](#7-what-was-run-and-the-results) | What is the evidence, and where are the logs? |
-| [8. The files](#8-the-files) | What is in this repository? |
-| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | What does the certificate still rest on? |
-| [10. Authorship and citation](#10-authorship-and-citation) | Who wrote the code, and how do I cite it? |
-
-A self-contained account of the method, with references, is in
-[`docs/certificate.pdf`](docs/certificate.pdf). It is the appendix on Lean of the paper, in its
-full form.
+| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | Here one finds certifications of what does one gain from a machine-checked proof, as well as what such a certificate cannot guarantee |
+| [2. The results that are covered](#2-the-results-that-are-covered) | Mapping of results (some of which are more than what can be found in the paper) and a guide connected to the paper |
+| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | Even if LLMs provide a long Lean code, here one can learn exactly which parts of such a certificate/code it is important for a human (intersted in the problem) to check it |
+| [4. Lean proofs and written proofs](#4-lean-proofs-and-written-proofs) | Here is a place where we have tried to compare the distinctions (if present) between the human-made (or the human-AI collaborated) proofs made with the Lean code |
+| [5. What is not covered](#5-what-is-not-covered) | Here one can find the statements made in the paper which had no formal counterpart (if any) |
+| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | Here is an explanation of how one can go about, if interested in replicating the results found on their own |
+| [7. What was run, and the results](#7-what-was-run-and-the-results) | Here one can find the implemented computer-checked parts |
+| [8. The files](#8-the-files) | Here is an explanation of everything that can be found in this repository |
+| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | Here one learns what does the certificate (still) rests on |
+| [10. Authorship and citation](#10-authorship-and-citation) | Referencing |
 
 The Lean code was written by an AI system (Claude, by Anthropic) under the author's direction.
 This is the situation for which the checks below are designed: the proofs need not be trusted, or
-even read, but the definitions and the statements must be read by a human.
+even read. However, the *definitions* and the *statements* should be read (and checked or verified) by a human.
 
 ## 1. What the certificate guarantees
 
