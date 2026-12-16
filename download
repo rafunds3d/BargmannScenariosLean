@@ -1,0 +1,6 @@
+/.lake
+/verification.log
+/library_axioms.log
+/library_check.log
+/sorry_demo.log
+/demo/sorry/.lake

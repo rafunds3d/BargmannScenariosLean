@@ -1,0 +1,24 @@
+===== Why 'it compiles' is not a certificate: a false statement closed with sorry
+date (UTC): 2026-11-29 06:10:08; Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+----- SorryDemo.lean
+/-- A false statement, "proved" with the placeholder `sorry`. -/
+theorem one_eq_two : (1 : Nat) = 2 := by
+  sorry
+
+----- loose: lake build
+⚠ [2/4] Built SorryDemo (252ms)
+warning: SorryDemo.lean:2:8: declaration uses `sorry`
+Build completed successfully (4 jobs).
+exit code of 'lake build': 0
+
+----- standard: lake check
+Resolving dependencies
+⚠ [2/4] Replayed SorryDemo
+warning: SorryDemo.lean:2:8: declaration uses `sorry`
+Building and exporting
+Running Lean default kernel on solution
+error: Axiom 'sorryAx' is not permitted; it is used by 'one_eq_two'
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, propext, Quot.sound, sorryAx
+exit code of 'lake check': 1

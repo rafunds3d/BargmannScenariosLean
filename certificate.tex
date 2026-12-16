@@ -1,0 +1,270 @@
+%% Machine-checked proofs in Lean 4: supplementary note to "Bargmann Scenarios".
+%%
+%% This is the appendix on Lean of the paper, in its full form.  Compile with
+%%     pdflatex certificate && bibtex certificate && pdflatex certificate && pdflatex certificate
+%% The numbers quoted below (statements, definitions, lines, declarations, date of the runs) are
+%% those of the files and logs of the repository; update them here if the files change.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\fI}{\mathfrak{I}}
+\newcommand{\fH}{\mathfrak{H}}
+\newcommand{\fC}{\mathfrak{C}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Result}{\emph{Result:}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\LTcapwidth}{\textwidth}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\title{Machine-checked proofs in Lean~4}
+\author{Supplementary note to ``Bargmann Scenarios''}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This note accompanies the paper ``Bargmann Scenarios'' by Rafael Wagner~\cite{wagner2026bargmann}
+and the Lean code of this repository. It is the appendix of the paper on machine-checked proofs,
+in its full form. The results proved in the appendices of the paper, and the chain of inclusions
+in its Eq.~(7), have been formalized and proved in the proof assistant
+\lean{Lean~4}~\cite{demoura2021lean4} with its mathematical library
+\lean{Mathlib}~\cite{mathlib2020}. Table~\ref{tab:lean} lists these results with the formal
+statement that corresponds to each. The note explains, for readers who have never used a proof
+assistant, what such a certificate guarantees, what it does not, and what is left for a human to
+check. The file \lean{README.md} of the repository is the practical companion: it goes through
+the lines that a human must read, one by one. Results and equations are numbered as in the
+version of the paper of 29~November 2026. This is a revision of arXiv:2604.18833v2, and the
+numbers do not apply to that earlier version, which does not contain all of these results.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}R{0.60\textwidth}R{0.36\textwidth}@{}}
+\toprule
+Result of the paper & Lean statement \\
+\midrule
+Chain of hulls, Eq.~(7) & \lean{hull\_chain} \\
+App.~A: $\fQ(\W)$ is a convex cone, and it is pointed & \lean{appA\_convex\_cone}, \lean{appA\_pointed} \\
+App.~B: $\fB(\W)$ is star-shaped; Hadamard products & \lean{appB\_star\_shaped}, \lean{appB\_hadamard} \\
+Theorem~1, including the extreme points of $\fH(\W)=\fC(\W)$ & \lean{thm\_main} \\
+$\fC(\W)=\operatorname{conv}\{\vec v_\pi\}\subseteq\fH(\W)$ for every scenario & \lean{C\_eq\_polytope\_subset\_H} \\
+Proposition~2 (uniform multiplicities) & \lean{prop\_uniform\_multiplicity} \\
+Sound relaxation, $\fH(\W)\subseteq\fC(\W_{\rm split})$ & \lean{split\_relaxation}, \lean{split\_exists} \\
+$\fI(\W)$ is not convex for $\W=\{(1,1),(1,2),(2,2)\}$ & \lean{midpoint\_example} \\
+Six-word example of App.~C (extreme points; valid inequalities) & \lean{six\_word\_example} \\
+App.~D: Eq.~(D1), $\fB(\W)=\fB^{(2)}(\W)$, and $\fQ(\W)=\mathrm{Cone}[\fB(\W)]$ & \lean{appD\_quantum\_set} \\
+App.~E: validity of the fourth-order inequality on $\fH(\W)$ & \lean{appE\_valid\_on\_hull} \\
+App.~E: its left-hand side for tuples $(\rho,\rho,\sigma,\sigma)$ is $F(\rho,\sigma)$ & \lean{appE\_functional} \\
+Proposition~4 and its equality case & \lean{prop\_fourth\_order}, \lean{prop\_fourth\_order\_equality} \\
+Checks of the definitions of $\Delta$, Eq.~(3), and of $\fI(\W)$, Eq.~(6) & \lean{bargmann\_examples}, \lean{incoherent\_definition} \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the results of the paper and the $19$ formal statements of the
+file \lean{Challenge.lean}, all of which carry the prefix \lean{Paper.} in Lean. Each statement
+is certified by the comparator against its proof, as described in Sec.~\ref{sec:five}.}
+\label{tab:lean}
+\end{table}
+
+\section{What a certificate guarantees: five questions}\label{sec:five}
+
+Lean reads a proof one step at a time and rejects every step that is not justified: a referee
+that never gets tired and never takes anything on trust. A proof accepted by Lean replaces the
+question ``is every step correct?'' by three smaller ones: (a)~was the proof really accepted, and
+under which assumptions; (b)~does the formal statement say what the paper says; and (c)~is the
+formal proof the same as the proof in the text. Point~(c) does not affect the validity of the
+results, because what is certified is the \emph{statement}, by whatever route; we treat it
+separately in Sec.~\ref{sec:proofs}. Points~(a) and~(b) are subtler than they look. We split them
+into five questions that a non-expert can check, a checklist adapted from
+Ref.~\cite{ademb10video} (see also Refs.~\cite{leanvalidating,hales2026lean}), and after each one
+we report what we found for the present work.
+
+\emph{1.~The assumptions: did Lean let anything through that it should not?} Lean has a keyword,
+\lean{sorry}, that closes any goal without proof: a placeholder meaning ``trust me for now''.
+Under the \emph{loose} setting used while writing, a file that contains \lean{sorry} still
+compiles, with only a warning, so ``it compiles'' is not a certificate. Under the \emph{standard}
+setting (the command \lean{lake check}), the code is compiled in a sandbox, every proof is
+exported and checked a second time, and the run fails if any theorem depends on an axiom outside
+a fixed list of three. A \lean{sorry} anywhere upstream counts as such an axiom
+(\lean{sorryAx}), and so does any assumption added by hand. The three accepted axioms are those
+of Mathlib: \lean{propext} (logically equivalent propositions are equal), \lean{Quot.sound}
+(related elements have the same image in a quotient), and \lean{Classical.choice} (an element can
+be picked from any nonempty type, which yields the law of excluded middle). With them, Lean's
+logic is consistent relative to set theory with inaccessible cardinals~\cite{carneiro2019type}.
+The \emph{strict} setting adds the redundancy of question~5. \Result{} our proofs contain no
+\lean{sorry}, the code declares no axiom, and every statement of Table~\ref{tab:lean} depends on
+these three axioms and on nothing else. The same holds for each of the $123$ theorems and lemmas
+of the library that proves them.
+
+\emph{2.~The words: does every symbol mean what we want it to mean?} Lean checks proofs, not
+definitions. If one formalizes rings and forgets one of the ring axioms, everything still
+compiles; the theorems are simply no longer about rings. Likewise, a definition that is
+accidentally empty, or a hypothesis that can never hold, makes a theorem true for trivial
+reasons, and no checker objects. The only defence is for a human to read the definitions. We have
+therefore collected the $13$ definitions on which our statements depend in one file,
+\lean{Bargmann/Defs.lean} ($123$ lines): the invariant $\Delta$; the sets $\fQ$, $\fB$,
+$\fB^{(d)}$, $\fI$, $\fH$ and $\fC$; the vertices $\vec v_\pi$ and their set; the functional $F$
+of App.~E; and three example scenarios. In the code they carry the symbols of the paper, so that
+Theorem~1 reads \lean{$\fH$ $\W$ = $\fC$ $\W$}. Everything else (traces, positive semidefinite
+matrices, convex hulls, extreme points) is taken from Mathlib. Three modelling choices should be
+kept in mind: Hilbert spaces are finite dimensional, with operators represented by matrices; a
+scenario is a family of words, and a point of $\mathbb{C}^{\W}$ is a function on the set that
+indexes the words; and a partition of $L$ is encoded as an equivalence relation. As a guard
+against degenerate definitions, two statements test them where the answer is known: $\Delta$ on
+short words, and the agreement of our definition of $\fI(\W)$ with Eq.~(6). The explicit set of
+Eq.~(D1) and the worked examples of App.~C serve the same purpose.
+
+\emph{3.~The question: is the sentence that was proved the one we care about?} A single character
+can turn a theorem into a different one, as with $a\geq b$ and $a>b$. In a public collection of
+formalized conjectures, the statement of Erd\H{o}s problem~480 carried the hypothesis $m\neq 0$
+where $n\neq 0$ was meant; with the convention $1/0=0$ of Lean's library, this made the formal
+statement trivially true, as an automated prover found out~\cite{erdos480issue}. Lean guarantees
+that a proof establishes the formal statement, and nothing about whether that statement is the
+intended one: this must be audited by a human~\cite{leanvalidating,hales2026lean}. We have
+organized the code so that the audit is short. The file \lean{Challenge.lean} ($311$ lines)
+contains the $19$ statements of Table~\ref{tab:lean} and no proofs; there, every proof is
+deliberately replaced by \lean{sorry}. The proofs (about $2000$ lines, in other files) need not
+be read, because a tool, the \emph{comparator}~\cite{leanvalidating}, checks mechanically that
+the theorems proved there are identical to those of \lean{Challenge.lean}, down to every
+definition they mention, that they depend only on the three axioms above, and that their proofs
+are accepted. Its limit is built in: if the question file itself is wrong, the comparator accepts
+all the same. Reading \lean{Defs.lean} and \lean{Challenge.lean} against the paper, $434$ lines
+in all, is thus the one step that is left to the reader, and the \lean{README.md} of the
+repository is a step-by-step guide to it. \Result{} the comparator accepts all $19$ statements.
+As a test of the test, it rejects three deliberately corrupted copies of the proofs: one with an
+altered hypothesis, one with a proof replaced by \lean{sorry}, and one in which the text of a
+statement is kept but a definition used in it is silently changed.
+
+\emph{4.~The run: who ran the check, and on what?} A screenshot saying ``all checks passed''
+proves little: one must know which files were checked, with which software, and by whom, and be
+able to repeat the run. The repository fixes the versions of all software (Lean~4.36.0,
+Mathlib~v4.36.0) and contains a script, \lean{verify.sh}, that deletes our earlier build
+products, rebuilds and checks the code in a sandbox under the strict setting, and writes a log
+that includes cryptographic hashes of the checked files. The log provided is that of a run of
+29~November 2026 on a Linux virtual machine (x86-64, four cores, $16$~GB of memory), launched by
+the AI system that wrote the proofs (see Sec.~\ref{sec:trust}). Given a compiled copy of Mathlib,
+the run takes about five minutes, and we encourage readers to repeat it.
+
+\emph{5.~The checker: can Lean itself be wrong?} Only a small part of Lean has to be trusted, its
+\emph{kernel}: a few thousand lines of code that re-check every finished proof, whoever or
+whatever produced it. But the kernel is software too. In July 2026, a bug in its handling of
+nested inductive types was exploited to produce a \lean{sorry}-free ``disproof'' of the Collatz
+conjecture; it was an error of implementation, not of the underlying logic, and was repaired
+within hours of being reported~\cite{demoura2026postmortem}. A checker that accepts one false
+statement can be made to accept any statement, so this is the worst failure a proof assistant can
+have. The remedy is redundancy: kernels written independently, by different people in different
+programming languages, are unlikely to share a bug. Lean is now distributed with five kernels,
+and with a strict mode that runs them all~\cite{demoura2026kernels,leanvalidating}. (i)~The
+official kernel is written in C++. (ii)~\lean{nanoda} is an independent kernel written in Rust.
+(iii)~\lean{lean4lean} is a kernel written in Lean itself~\cite{carneiro2024lean4lean}.
+(iv)~\lean{con-leche}, also written in Lean, comes with a machine-checked proof that it never
+accepts a proof of a contradiction. (v)~\lean{con-ron} is a translation of \lean{con-leche} into
+Rust, with a machine-checked proof that relates the two. The first three were written by people,
+the last two by an AI system (Claude) under close human
+supervision~\cite{demoura2026kernels}. Redundancy is not infallible: in the July incident
+\lean{lean4lean} had inherited the bug, part of it being a port of the official kernel, and an
+outdated \lean{nanoda} accepted the faulty proof because of an unrelated
+bug~\cite{demoura2026postmortem}; hence the kernels that come with a correctness proof. Passing
+all five is close to the highest bar currently available. \Result{} the $19$ statements, and the
+$39\,384$ declarations of Lean's core library and of Mathlib on which they depend, are accepted
+by all five kernels, the official one in its default and in its hardened build.
+
+\section{Formal proofs and written proofs}\label{sec:proofs}
+
+A certificate is about statements. Whether a formal proof follows the proof written in the paper
+is a different question, which no machine can settle. We examined it by reading the two proofs
+of each result side by side. The outcome is that every formal proof follows the argument of the
+written proof, and that no result is proved by a route that is significantly different from the
+one in the paper. Table~\ref{tab:proofs} summarizes the differences that remain. Section~4 of the
+\lean{README.md} lists them in full, and the header comment of each file of the library gives the
+correspondence lemma by lemma.
+
+{\small
+\begin{longtable}{@{}R{0.27\textwidth}R{0.69\textwidth}@{}}
+\caption{The formal proof of each result compared with the proof written in the
+paper.}\label{tab:proofs}\\
+\toprule
+Result & Formal proof compared with the written proof \\
+\midrule
+\endfirsthead
+\toprule
+Result & Formal proof compared with the written proof \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Chain of hulls, Eq.~(7) & Same argument. One verification is added: $U\,\mathrm{diag}(p)\,U^\dagger$ is a state. \\
+App.~A, convex cone & Same constructions, $\alpha^{1/m}\rho_\ell\oplus(1-\alpha)^{1/m}\sigma_\ell$ and $\lambda^{1/m}\rho_\ell$. \\
+App.~A, pointed cone & Same argument through the spectrum. The terms of the functional $f$ are used one by one, not their sum. \\
+App.~B & Same constructions, $\nu^{1/m}\rho_\ell\oplus(1-\nu^{1/m})\vert\ell\rangle\langle\ell\vert$ and $\rho_\ell\otimes\sigma_\ell$. \\
+Theorem~1 & Step by step. The displayed computation is read as ``$\vec z$ is a vector of equal-output probabilities'', i.e.\ $\vec z\in\fC(\W)$, instead of $\vec z\in\operatorname{conv}\{\lambda_\alpha\}$; the two agree. The alphabet is not fixed in advance. The description of the extreme points, stated in the main text, is added. \\
+$\fC(\W)$ for every scenario & The steps of the proof of Theorem~1 that do not use simple words. \\
+Proposition~2 & Same construction on the enlarged alphabet $\Lambda\sqcup\{\star_\ell\}$. \\
+Relaxation $\fH(\W)\subseteq\fC(\W_{\rm split})$ & Same argument. It is stated for every relabelling into simple words, and the relabelling $(\ell,j)$ of the paper is constructed explicitly. \\
+Midpoint example & First claim as in the paper. The paper states the other two without proof. \\
+Six-word example & $\fH(\W)=\fC(\W)$ by Proposition~2, as in the paper. The five vertices are found by the same criterion, the transitivity of equality, organized by the partitions of the letters instead of the $2^6$ points with entries $0/1$. The inequalities, stated in the paper without proof, are checked on the vertices. \\
+App.~D, inclusion ``$\subseteq$'' & Step by step: eigenbasis of $\rho_1$, Schur product theorem, Gram vectors, Cauchy--Schwarz inequality. Two details are added: $y\leq 1$, and $\Tr(\sigma^2)\leq 1$ from $\sigma^2\leq\sigma$. The second derivation of the paper, for qubits in Bloch coordinates, is \emph{not} formalized; its conclusion is the case $d=2$. \\
+App.~D, inclusion ``$\supseteq$'' & The states of the paper, written with their entries. For each point $(x,y)$ the state is chosen explicitly ($p=\sqrt{x}$ and off-diagonal entry $\sqrt{y-x}$), in place of the argument that $y$ takes every value in $[x,\sqrt{x}\,]$. \\
+App.~D, the cone & Same argument. \\
+App.~E, validity on $\fH(\W)$ & By Theorem~1, as in the paper. The validity of the inequality on the polytope, which the paper takes from the main text, is checked on the vertices. \\
+App.~E, the functional $F$ & The paper states it without proof. Direct substitution. \\
+Proposition~4 & Same computation in the eigenbasis of $\rho$. The terms $i=j$ of the double sum are not separated. \\
+Proposition~4, equality & The paper states it without proof. Direct computation. \\
+\end{longtable}
+}
+
+\emph{Claims that the paper states without proof, and that are proved in Lean.} The formula of
+Eq.~(6) for incoherent tuples; the description of the extreme points of $\fC(\W)$ as the vectors
+$\vec v_\pi$, for every scenario; $\vec 0\in\fQ(\W)$ and $\vec 0\in\fB(\W)$ in Apps.~A and~B;
+$\fC(\W)\subseteq\fH(\W)$ for arbitrary scenarios; that $\W_{\rm split}$ is a simple-word
+scenario; that $(1,\frac12,1)$ belongs to $\fB(\W)$ and not to $\fI(\W)$ in the midpoint example;
+the extreme points and the inequalities of the six-word example; that the points of $\fB(\W)$ in
+App.~D are real, and that $y\leq 1$; the validity of the fourth-order inequality on the polytope;
+that its left-hand side is $F(\rho,\sigma)$ for tuples $(\rho,\rho,\sigma,\sigma)$; that
+$F(\rho,\sigma)$ is real; and the equality case of Proposition~4. Steps that the written proofs
+use without proof are proved as well, among them $\vert\sigma_{ij}\vert^2\leq\sigma_{ii}\sigma_{jj}$,
+$\rho^2\leq\rho$, $\Tr(\sigma^2)\leq 1$, and the invariance of Bargmann invariants under a common
+unitary.
+
+\section{What is not covered}\label{sec:scope}
+
+Only the statements of Table~\ref{tab:lean} are covered. In particular, Proposition~3 of the
+paper (complete scenarios), which is quoted from other works, is not part of the certificate.
+Neither are the statements of the main text that are not proved in the appendices, such as the
+facet-defining property of the inequalities, or the fact that with repeated letters $\fH(\W)$ can
+be strictly larger than $\fC(\W)$ and need not be a polytope. A formal treatment of scenarios
+with repeated letters beyond Proposition~2 and the relaxation of App.~C, and of linear witnesses,
+is left for future work. Within the appendices, the second derivation of App.~D (Bloch
+coordinates) has no formal counterpart, and for the six-word example we prove that the listed
+inequalities are valid, not that they describe the polytope completely. All statements concern
+finite-dimensional Hilbert spaces.
+
+\section{What remains to be trusted}\label{sec:trust}
+
+What remains to be trusted is therefore: that Lean's logic is consistent; that no bug is shared
+by all five kernels, or sits in the tools that export and compare the proofs; the compilers and
+the hardware that ran them; and, above all, the answers to questions~2 and~3, namely that our
+definitions and statements say what we mean. Finally, the Lean code was written by an AI system
+(Claude, Anthropic) under the author's direction. This is precisely the situation for which the
+strict setting is designed: the proofs need not be trusted, or even read, but the definitions and
+the statements must be.
+
+\setlength{\bibsep}{2pt plus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{lean_refs}
+
+\end{document}

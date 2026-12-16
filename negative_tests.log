@@ -1,0 +1,62 @@
+===== Negative tests ('testing the test'), run on 2026-11-29 06:07:17 UTC
+sources: Challenge.lean 862ad2c38c6dfd4c..., Solution.lean 23b8e2d252e9b1fc..., Bargmann/Defs.lean 1bd6f86ba1574805...
+
+===== N1: a hypothesis of one statement is changed
+    156c156
+    <     (k : L → ℕ) (hk : ∀ l, 1 ≤ k l)
+    ---
+    >     (k : L → ℕ) (hk : ∀ l, 2 ≤ k l)
+    159c159
+    <   Bargmann.uniform_multiplicity 𝒲 hne hdist k hk hcount
+    ---
+    >   Bargmann.uniform_multiplicity 𝒲 hne hdist k (fun l => by have := hk l; omega) hcount
+Resolving dependencies
+Building Challenge
+Build completed successfully (5648 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+Building Solution
+Build completed successfully (5672 jobs).
+error: Challenge and solution theorem statement do not match: 'Paper.prop_uniform_multiplicity'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+exit code: 1   (rejected, as it should be)
+
+===== N2: one proof is replaced by sorry
+    59,60c59,60
+    <       convexHull ℝ (𝔅 𝒲) ⊆ convexHull ℝ (𝔔 𝒲) :=
+    <   Bargmann.hull_chain 𝒲
+    ---
+    >       convexHull ℝ (𝔅 𝒲) ⊆ convexHull ℝ (𝔔 𝒲) := by
+    >   sorry
+Resolving dependencies
+Building Challenge
+Build completed successfully (5648 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+Building Solution
+Build completed successfully (5672 jobs).
+error: Illegal axiom detected: 'sorryAx'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+exit code: 1   (rejected, as it should be)
+
+===== N3: same text, but a definition is shadowed (part of the statement becomes a tautology)
+    15c15
+    < open Bargmann
+    ---
+    > open Bargmann hiding 𝔅dim
+    18a19,21
+    > /-- Not the paper's set of points realizable in dimension `n`: it ignores the dimension. -/
+    > def 𝔅dim {L : Type} {ι : Type*} (𝒲 : ι → List L) (_n : ℕ) : Set (ι → ℂ) := 𝔅 𝒲
+    > 
+    234c237
+    <   ⟨Bargmann.B_W_1212_1122_eq, Bargmann.B_W_1212_1122_eq_B2, Bargmann.Q_W_1212_1122_eq_cone⟩
+    ---
+    >   ⟨Bargmann.B_W_1212_1122_eq, rfl, Bargmann.Q_W_1212_1122_eq_cone⟩
+Resolving dependencies
+Building Challenge
+Build completed successfully (5648 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+Building Solution
+Build completed successfully (5672 jobs).
+error: Challenge and solution theorem statement do not match: 'Paper.appD_quantum_set'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_s
+exit code: 1   (rejected, as it should be)
+

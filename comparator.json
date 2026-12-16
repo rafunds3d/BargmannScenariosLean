@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Paper.bargmann_examples",
+    "Paper.incoherent_definition",
+    "Paper.hull_chain",
+    "Paper.appA_convex_cone",
+    "Paper.appA_pointed",
+    "Paper.appB_star_shaped",
+    "Paper.appB_hadamard",
+    "Paper.thm_main",
+    "Paper.C_eq_polytope_subset_H",
+    "Paper.prop_uniform_multiplicity",
+    "Paper.split_relaxation",
+    "Paper.split_exists",
+    "Paper.midpoint_example",
+    "Paper.six_word_example",
+    "Paper.appD_quantum_set",
+    "Paper.appE_valid_on_hull",
+    "Paper.appE_functional",
+    "Paper.prop_fourth_order",
+    "Paper.prop_fourth_order_equality"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
