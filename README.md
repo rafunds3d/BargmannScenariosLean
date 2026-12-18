@@ -13,15 +13,15 @@ This page is written for readers who have never used a proof assistant. The full
 
 | Section | Content |
 |---|---|
-| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | Here one finds certifications of what does one gain from a machine-checked proof, as well as what such a certificate cannot guarantee |
+| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | What one gains from a machine-checked proof, and what such a certificate cannot guarantee |
 | [2. The results that are covered](#2-the-results-that-are-covered) | Mapping of results (some of which are more than what can be found in the paper) and a guide connected to the paper |
-| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | Even if LLMs provide a long Lean code, here one can learn exactly which parts of such a certificate/code it is important for a human (intersted in the problem) to check it |
+| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | Even if LLMs provide long Lean code, here one learns exactly which parts of such a certificate a human (interested in the problem) should check |
 | [4. Lean proofs and written proofs](#4-lean-proofs-and-written-proofs) | Here is a place where we have tried to compare the distinctions (if present) between the human-made (or the human-AI collaborated) proofs made with the Lean code |
 | [5. What is not covered](#5-what-is-not-covered) | Here one can find the statements made in the paper which had no formal counterpart (if any) |
-| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | Here is an explanation of how one can go about, if interested in replicating the results found on their own |
+| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | How to replicate the checks on one's own machine |
 | [7. What was run, and the results](#7-what-was-run-and-the-results) | Here one can find the implemented computer-checked parts |
 | [8. The files](#8-the-files) | Here is an explanation of everything that can be found in this repository |
-| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | Here one learns what does the certificate (still) rests on |
+| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | What the certificate (still) rests on |
 | [10. Authorship and citation](#10-authorship-and-citation) | Referencing |
 
 The Lean code was written by an AI system (Claude, by Anthropic) under the author's direction.
