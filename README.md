@@ -13,15 +13,15 @@ This page is written for readers who have never used a proof assistant. The full
 
 | Section | Content |
 |---|---|
-| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | Here one finds certifications of what does one gain from a machine-checked proof, as well as what such a certificate cannot guarantee |
+| [1. What the certificate guarantees](#1-what-the-certificate-guarantees) | What one gains from a machine-checked proof, and what such a certificate cannot guarantee |
 | [2. The results that are covered](#2-the-results-that-are-covered) | Mapping of results (some of which are more than what can be found in the paper) and a guide connected to the paper |
-| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | Even if LLMs provide a long Lean code, here one can learn exactly which parts of such a certificate/code it is important for a human (intersted in the problem) to check it |
+| [3. Step by step: the lines a human must check](#3-step-by-step-the-lines-a-human-must-check) | Even if LLMs provide long Lean code, here one learns exactly which parts of such a certificate a human (interested in the problem) should check |
 | [4. Lean proofs and written proofs](#4-lean-proofs-and-written-proofs) | Here is a place where we have tried to compare the distinctions (if present) between the human-made (or the human-AI collaborated) proofs made with the Lean code |
 | [5. What is not covered](#5-what-is-not-covered) | Here one can find the statements made in the paper which had no formal counterpart (if any) |
-| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | Here is an explanation of how one can go about, if interested in replicating the results found on their own |
+| [6. How to run the checks yourself](#6-how-to-run-the-checks-yourself) | How to replicate the checks on one's own machine |
 | [7. What was run, and the results](#7-what-was-run-and-the-results) | Here one can find the implemented computer-checked parts |
 | [8. The files](#8-the-files) | Here is an explanation of everything that can be found in this repository |
-| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | Here one learns what does the certificate (still) rests on |
+| [9. What remains to be trusted](#9-what-remains-to-be-trusted) | What the certificate (still) rests on |
 | [10. Authorship and citation](#10-authorship-and-citation) | Referencing |
 
 The Lean code was written by an AI system (Claude, by Anthropic) under the author's direction.
@@ -41,7 +41,7 @@ correct?" by questions that can be answered without reading the proof.
 [`Challenge.lean`](Challenge.lean):
 
 1. There is a complete formal proof of exactly that statement, read with the definitions of
-   [`Defs.lean`](Defs.lean). A tool, `lake comparator`, checks that the
+   [`Defs.lean`](Bargmann/Defs.lean). A tool, `lake comparator`, checks that the
    statement that was proved is identical to the one in `Challenge.lean`, down to every
    definition it mentions.
 2. The proof uses no assumption beyond the three standard axioms of Lean and Mathlib (`propext`,
@@ -68,7 +68,7 @@ correct?" by questions that can be answered without reading the proof.
 
 **Five questions.** The checks are organized around five questions that a non-expert can ask of
 any machine-checked proof. The table gives the short answers,
-[`docs/certificate.pdf`](certificate.pdf) explains each question, and
+[`docs/certificate.pdf`](docs/certificate.pdf) explains each question, and
 [section 7](#7-what-was-run-and-the-results) gives the evidence.
 
 | | Question | Answer for this repository |
@@ -76,7 +76,7 @@ any machine-checked proof. The table gives the short answers,
 | 1 | The assumptions: did Lean let anything through that it should not? | No `sorry` and no added axiom. Each of the 19 statements, and each of the 123 theorems and lemmas of the library, depends only on the three standard axioms. |
 | 2 | The words: does every symbol mean what we want it to mean? | The 13 definitions used in the statements are in one file of 123 lines, to be read by a human ([step 1](#step-1-the-definitions-bargmanndefslean)). Two statements test the definitions of Δ and of ℑ(𝒲) against the formulas of the paper. |
 | 3 | The question: is the sentence that was proved the one we care about? | The 19 statements are in one file, without proofs, to be read by a human ([step 2](#step-2-the-statements-challengelean)). The comparator certifies that the proofs prove literally these statements, and it rejects three deliberately corrupted copies of the proofs. |
-| 4 | The run: who ran the check, and on what? | One script, pinned versions, a sandbox, and a log that starts with the hashes of the checked files. The logs provided are those of runs of 29 November 2026. You can repeat them ([section 6](#6-how-to-run-the-checks-yourself)). |
+| 4 | The run: who ran the check, and on what? | One script, pinned versions, a sandbox, and a log that starts with the hashes of the checked files. The logs provided are those of runs of 18 December 2026. You can repeat them ([section 6](#6-how-to-run-the-checks-yourself)). |
 | 5 | The checker: can Lean itself be wrong? | Six checkers accept the 19 statements and everything they depend on: Lean's kernel, a hardened build of it, and four other kernels (`lean4lean`, `nanoda`, `con-leche`, `con-ron`). |
 
 ## 2. The results that are covered
@@ -117,11 +117,11 @@ Only two files have to be read. They are written to be read next to the paper.
 
 | File | Lines | Role |
 |---|---|---|
-| [`Defs.lean`](Defs.lean) | 123 | "The words": the 13 definitions used in the statements. |
+| [`Defs.lean`](Bargmann/Defs.lean) | 123 | "The words": the 13 definitions used in the statements. |
 | [`Challenge.lean`](Challenge.lean) | 311 | "The question": the 19 statements, each with a comment that names the result of the paper. Every proof is replaced by `sorry` here, on purpose. |
 
 Nothing else needs to be read. The proofs (about 2 000 lines, in the other files of
-``) are attached to the statements in `Solution.lean`, and the comparator checks that
+`Bargmann/`) are attached to the statements in `Solution.lean`, and the comparator checks that
 `Solution.lean` proves literally the statements of `Challenge.lean`.
 
 ### Step 0. How to read Lean
@@ -152,12 +152,12 @@ The two files use a small part of Lean's notation. This table is enough to read 
 | `{L : Type}`, `[Fintype L]`, `[DecidableEq L]` | "Let `L` be a set"; "`L` is finite"; and a technical condition that every set satisfies (the equality of two elements can be decided). |
 | `:= by sorry` | "Proof omitted". In `Challenge.lean` every proof is omitted on purpose. The proofs are elsewhere, and the comparator checks them. |
 
-### Step 1. The definitions: `Defs.lean`
+### Step 1. The definitions: `Bargmann/Defs.lean`
 
 Read each definition next to the equation of the paper that it formalizes. The question to ask
 is always the same: *is this the object of the paper?*
 
-**The Bargmann invariant** (lines [47–49](Defs.lean#L47-L49), Eq. (3) of the paper).
+**The Bargmann invariant** (lines [47–49](Bargmann/Defs.lean#L47-L49), Eq. (3) of the paper).
 
 ```lean
 def Δ {L : Type} {d : Type*} [Fintype d] [DecidableEq d] (ρ : L → Matrix d d ℂ)
@@ -169,7 +169,7 @@ def Δ {L : Type} {d : Type*} [Fintype d] [DecidableEq d] (ρ : L → Matrix d d
 in the order of the word, and `.trace` takes the trace. So `Δ ρ [a, b, c]` is Tr(ρ_a ρ_b ρ_c).
 The statement `bargmann_examples` confirms this for words of length one, two and three.
 
-**The quantum sets** (lines [54–56](Defs.lean#L54-L56) and [60–62](Defs.lean#L60-L62), Eq. (3)).
+**The quantum sets** (lines [54–56](Bargmann/Defs.lean#L54-L56) and [60–62](Bargmann/Defs.lean#L60-L62), Eq. (3)).
 
 ```lean
 def 𝔔 {L : Type} {ι : Type*} (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -181,10 +181,10 @@ Read: `z` belongs to 𝔔(𝒲) if there exist a finite set `d` (so that the Hil
 and operators `ρ l`, one for each letter, such that every `ρ l` is positive semidefinite and
 every coordinate `z i` is the Bargmann invariant of the word `𝒲 i`. Check that nothing more is
 required, and that the dimension is not fixed. The definition of `𝔅` is the same with one more
-condition, `(ρ l).trace = 1`. The set `𝔅dim 𝒲 n` (lines [65–67](Defs.lean#L65-L67)) is 𝔅⁽ⁿ⁾(𝒲) of App. D: the
+condition, `(ρ l).trace = 1`. The set `𝔅dim 𝒲 n` (lines [65–67](Bargmann/Defs.lean#L65-L67)) is 𝔅⁽ⁿ⁾(𝒲) of App. D: the
 same with matrices of size `n`.
 
-**The incoherent set** (lines [73–77](Defs.lean#L73-L77), Eq. (6)).
+**The incoherent set** (lines [73–77](Bargmann/Defs.lean#L73-L77), Eq. (6)).
 
 ```lean
 def ℑ {L : Type} {ι : Type*} (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -201,9 +201,9 @@ for all letters: the states are diagonal in one common basis. Second, the size o
 constrained. The statement `incoherent_definition` proves that this set is the one given by the
 formula of Eq. (6).
 
-**The hull** (line [80](Defs.lean#L80)). `ℌ 𝒲` is `convexHull ℝ (ℑ 𝒲)`: the convex hull of ℑ(𝒲).
+**The hull** (line [80](Bargmann/Defs.lean#L80)). `ℌ 𝒲` is `convexHull ℝ (ℑ 𝒲)`: the convex hull of ℑ(𝒲).
 
-**The polytope of equal-output probabilities** (lines [86–90](Defs.lean#L86-L90), Eqs. (8) and (C1)).
+**The polytope of equal-output probabilities** (lines [86–90](Bargmann/Defs.lean#L86-L90), Eqs. (8) and (C1)).
 
 ```lean
 def ℭ {L : Type} {ι : Type*} [Fintype L] [DecidableEq L] (𝒲 : ι → List L) : Set (ι → ℂ) :=
@@ -220,7 +220,7 @@ letters of the word `𝒲 i`. An assignment `α` is a joint outcome of the rando
 (M_ℓ)_{ℓ ∈ L}, and `q` is their joint distribution, so that `z i` is
 p(M_{ℓ₁} = ⋯ = M_{ℓₘ}).
 
-**The vertices** (lines [96–97](Defs.lean#L96-L97) and [100](Defs.lean#L100), Theorem 1).
+**The vertices** (lines [96–97](Bargmann/Defs.lean#L96-L97) and [100](Bargmann/Defs.lean#L100), Theorem 1).
 
 ```lean
 def vπ {L : Type} {ι : Type*} (𝒲 : ι → List L) (π : Setoid L) : ι → ℂ :=
@@ -235,10 +235,10 @@ letters lie in a single block, and 0 on the others. `V 𝒲` is the set of all t
 
 | Lines | Lean | Paper | What to check |
 |---|---|---|---|
-| [104–105](Defs.lean#L104-L105) | `F ρ σ` | F(ρ,σ) = −Tr(ρσ) + Tr(ρ²σ) + Tr(ρσ²) − Tr(ρσρσ), App. E | The four traces and their signs. |
-| [114](Defs.lean#L114) | `W_11_12_22` | 𝒲 = {(1,1),(1,2),(2,2)}, App. C | The three words, in this order, with the letters 1, 2 written `0`, `1`. |
-| [117](Defs.lean#L117) | `W_1212_1122` | 𝒲 = {(1,2,1,2),(1,1,2,2)}, App. D | `z 0` is x = z₁₂₁₂ and `z 1` is y = z₁₁₂₂. |
-| [120–121](Defs.lean#L120-L121) | `W_six` | The six-word scenario of App. C | The six words, in the order 1212, 1122, 1313, 1133, 2323, 2233. |
+| [104–105](Bargmann/Defs.lean#L104-L105) | `F ρ σ` | F(ρ,σ) = −Tr(ρσ) + Tr(ρ²σ) + Tr(ρσ²) − Tr(ρσρσ), App. E | The four traces and their signs. |
+| [114](Bargmann/Defs.lean#L114) | `W_11_12_22` | 𝒲 = {(1,1),(1,2),(2,2)}, App. C | The three words, in this order, with the letters 1, 2 written `0`, `1`. |
+| [117](Bargmann/Defs.lean#L117) | `W_1212_1122` | 𝒲 = {(1,2,1,2),(1,1,2,2)}, App. D | `z 0` is x = z₁₂₁₂ and `z 1` is y = z₁₁₂₂. |
+| [120–121](Bargmann/Defs.lean#L120-L121) | `W_six` | The six-word scenario of App. C | The six words, in the order 1212, 1122, 1313, 1133, 2323, 2233. |
 
 **Three modelling choices** to keep in mind while reading
 (see also [section 4.4](#44-differences-in-the-way-the-statements-are-modelled)):
@@ -318,7 +318,7 @@ states.
 2. Run `./verify.sh` ([section 6](#6-how-to-run-the-checks-yourself)), or open
    [`logs/verification.log`](logs/verification.log). The log starts with the SHA-256 hashes of
    the checked files. Compare them with the output of
-   `sha256sum Challenge.lean Defs.lean` on your copy.
+   `sha256sum Challenge.lean Bargmann/Defs.lean` on your copy.
 3. In the log, look for the line `Your solution is okay!` and for
    `exit code of 'lake comparator --paranoid': 0`. Part 2 of the log lists the axioms used by
    each statement.
@@ -328,7 +328,7 @@ states.
 This section compares each formal proof with the proof written in the paper (version of
 29 November 2026). The comparison was made by reading the two side by side. It is not something a
 machine can certify, and it does not affect what is certified. The header comment of each file of
-`` gives the correspondence in more detail, lemma by lemma.
+`Bargmann/` gives the correspondence in more detail, lemma by lemma.
 
 ### 4.1 Summary
 
@@ -536,13 +536,6 @@ the bound |σᵢⱼ|² ≤ sᵢ sⱼ, hence F ≤ Tr(σρ²) − μ² ≤ Tr(σ�
 * *Difference.* The paper splits the double sum ∑ λᵢ(1−λⱼ)|σᵢⱼ|² into its diagonal terms
   i = j and the rest, and bounds the off-diagonal terms. The Lean proof bounds all the terms at
   once by |σᵢⱼ|² ≤ sᵢ sⱼ, which is an equality for i = j. The resulting bound is the same.
-* *A note on the comments in the code.* The comments on Proposition 4 in `Challenge.lean`,
-  `Solution.lean` and `AppE.lean` name a second difference: a reduction to pure ρ that
-  the written proof announces and that the Lean proof does not make. They refer to an earlier
-  draft, whose proof opened with "take ρ pure without loss of generality". The paper does not
-  contain this sentence: its proof treats an arbitrary state ρ, as the Lean proof does. The
-  comments are left as they were, so that these three files remain, byte for byte, the files
-  whose hashes are recorded in the logs.
 * *Additions.* That F(ρ,σ) is a real number is part of the Lean statement. The three facts that
   the paper uses without proof are proved: |σᵢⱼ|² ≤ sᵢ sⱼ for a positive semidefinite σ, ρ² ≤ ρ
   for a state, and Tr(XY) ≥ 0 for positive semidefinite X and Y.
@@ -581,7 +574,7 @@ Eq. (6), which the paper gives with the definition of ℑ(𝒲), without proof.
 
 *Steps that the written proofs use without proof.* They are proved in the library. They are
 checked by the same kernels as everything else, but their statements are in the files of
-``, not in `Challenge.lean`.
+`Bargmann/`, not in `Challenge.lean`.
 
 | Step | Where the paper uses it | Lemma of the library |
 |---|---|---|
@@ -691,15 +684,17 @@ Notes.
 
 ## 7. What was run, and the results
 
-All runs were made on 29 November 2026 with Lean 4.36.0 and Mathlib v4.36.0, by the AI system that
-wrote the code, in a disposable Linux cloud machine (x86-64, 4 cores, 16 GB). They were made in a
-fresh copy of the files of this repository, to which only the Mathlib packages with their
-compiled files had been added. Please repeat them on your own machine before relying on them.
+All runs were made on 18 December 2026 with Lean 4.36.0 and Mathlib v4.36.0, by an AI system
+(Claude, by Anthropic) during a review of this repository, in a disposable Linux cloud machine
+(x86-64, 2 cores, 8 GB). They were made in a fresh copy of the files of this repository, with
+Mathlib compiled from source at the pinned version. An earlier set of runs, of 29 November 2026,
+gave the same results; its logs are in the history of the repository. Please repeat the runs on
+your own machine before relying on them.
 
 | Question | Check | Result | Evidence |
 |---|---|---|---|
 | 1. The assumptions | The axioms used by each of the 19 statements, and by each of the 123 theorems and lemmas of the library. | Only `propext`, `Quot.sound`, `Classical.choice`. No `sorry`, no added axiom. | [`logs/verification.log`](logs/verification.log) (part 2), [`logs/library_axioms.log`](logs/library_axioms.log) |
-| 2. The words | All definitions used by the statements are in one file. Two statements test the definitions against the formulas of the paper. | To be read by a human: [step 1](#step-1-the-definitions-bargmanndefslean). | [`Defs.lean`](Defs.lean) |
+| 2. The words | All definitions used by the statements are in one file. Two statements test the definitions against the formulas of the paper. | To be read by a human: [step 1](#step-1-the-definitions-bargmanndefslean). | [`Defs.lean`](Bargmann/Defs.lean) |
 | 3. The question | `lake comparator`: the theorems of `Solution.lean` are identical to those of `Challenge.lean`, including the definitions they use; only the three axioms; the proofs are accepted. | "Your solution is okay!", exit code 0. To be read by a human: [step 2](#step-2-the-statements-challengelean). | [`logs/verification.log`](logs/verification.log) (part 1) |
 | 3′. Testing the test | Three deliberately wrong copies of `Solution.lean`: a changed hypothesis, a proof replaced by `sorry`, and a definition silently replaced by another one. | All three are rejected. | [`logs/negative_tests.log`](logs/negative_tests.log) |
 | 4. The run | One script, pinned versions, a sandbox, and the hashes of the checked files in the log. | Log included. | [`verify.sh`](verify.sh), [`logs/verification.log`](logs/verification.log) |
@@ -722,13 +717,13 @@ Two more runs go beyond the 19 statements.
 
 | Path | Content |
 |---|---|
-| `Defs.lean` | The definitions (to be read). |
+| `Bargmann/Defs.lean` | The definitions (to be read). |
 | `Challenge.lean` | The 19 statements without proofs (to be read). |
 | `Solution.lean` | The same statements, each proved in a line or two from the theorems of the library (generated). |
-| `*.lean`, `Bargmann.lean` | The proofs. `Basic`, `Chain`, `MainTheorem`, `RepeatedLetters`, `Split` and `Examples` cover the main text and App. C; `Geometry` covers App. A and B; `Spectral`, `AppD` and `AppE` cover App. D and E. The header of each file relates it to the written proofs. |
+| `Bargmann/*.lean`, `Bargmann.lean` | The proofs. `Basic`, `Chain`, `MainTheorem`, `RepeatedLetters`, `Split` and `Examples` cover the main text and App. C; `Geometry` covers App. A and B; `Spectral`, `AppD` and `AppE` cover App. D and E. The header of each file relates it to the written proofs. |
 | `comparator.json` | What `lake comparator` checks: the 19 theorem names and the three permitted axioms. |
 | `verify.sh`, `scripts/` | The verification script, the negative tests, the axiom list and the kernel replay of the whole library, the toy example, and the generator of `Solution.lean`. |
-| `logs/` | The logs of the runs of 29 November 2026 on the present files. |
+| `logs/` | The logs of the runs of 18 December 2026 on the present files. |
 | `demo/sorry/` | The toy project behind `logs/sorry_demo.log`. |
 | `docs/` | `certificate.pdf`: the appendix on Lean of the paper, in its full form, with references. `certificate.tex` and `lean_refs.bib` are its sources. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | The project configuration, with pinned versions. |

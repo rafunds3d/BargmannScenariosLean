@@ -1,0 +1,32 @@
+===== Replay of the whole library through all checkers
+date (UTC): 2026-12-18 13:57:10
+lean:       Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+names:      164 declarations named explicitly (theorems, lemmas and definitions of
+            Bargmann/*.lean, statements of Solution.lean); their dependencies are added by the exporter
+
+===== 1. Build, then export the named declarations and everything they depend on
+Build completed successfully (5673 jobs).
+exit code of the export: 0
+export: 255923595 bytes, 39383 declaration records
+
+===== 2. lake check --from-export <export> --paranoid
+[13:57:32] Running Lean paranoid kernel on solution
+[13:58:41] Lean paranoid kernel accepts the solution
+[13:58:41] Running lean4lean kernel on solution
+[13:59:51] checked 39380 declarations
+[13:59:51] lean4lean kernel accepts the solution
+[13:59:51] Running nanoda kernel on solution
+[14:00:16] nanoda kernel accepts the solution
+[14:00:16] Running con-leche kernel on solution
+[14:00:17] con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+[14:00:55] con-leche: accepted 39379 declarations (--verified)
+[14:00:55] con-leche kernel accepts the solution
+[14:00:55] Running con-ron kernel on solution
+[14:00:57] con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+[14:01:52] con-ron: accepted 39379 declarations (--verified)
+[14:01:53] con-ron kernel accepts the solution
+[14:01:53] Running Lean default kernel on solution
+[14:03:00] Lean default kernel accepts the solution
+[14:03:00] Uses axioms: propext, Quot.sound, Classical.choice
+exit code of 'lake check --from-export <export> --paranoid': 0   (0 means accepted)
+finished (UTC): 2026-12-18 14:03:00

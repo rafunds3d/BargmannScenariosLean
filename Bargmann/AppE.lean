@@ -19,12 +19,10 @@
   substitution, with `Tr(ρσρ) = Tr(ρ²σ)`.
 * Proposition 4 (`fourth_order_bound`, `F_diag_le`): THE COMPUTATION OF THE PAPER.  In the
   eigenbasis of `ρ` (`exists_eigenbasis`), with `s_i = σ_ii`, one has `|σ_ij|² ≤ s_i s_j`, hence
-  `F ≤ Tr(σρ²) - μ² ≤ Tr(σρ) - μ² = μ(1-μ) ≤ 1/4` with `μ = Tr(ρσ)`.  Two small differences.
-  (a) The written proof opens with "take `ρ` pure without loss of generality".  The Lean proof
-  makes no such reduction and treats an arbitrary density matrix `ρ`; the computation displayed
-  in the paper is already valid for all eigenvalues `λ_i ∈ [0,1]`.  (b) The paper splits the
-  double sum `∑_{i,j} λ_i (1-λ_j) |σ_ij|²` into its diagonal terms `i = j` and the rest, and
-  bounds the off-diagonal terms.  The Lean proof bounds all terms at once by
+  `F ≤ Tr(σρ²) - μ² ≤ Tr(σρ) - μ² = μ(1-μ) ≤ 1/4` with `μ = Tr(ρσ)`.  As in the paper, `ρ` is
+  an arbitrary density matrix, with eigenvalues `λ_i ∈ [0,1]`.  One small difference: the paper
+  splits the double sum `∑_{i,j} λ_i (1-λ_j) |σ_ij|²` into its diagonal terms `i = j` and the
+  rest, and bounds the off-diagonal terms.  The Lean proof bounds all terms at once by
   `|σ_ij|² ≤ s_i s_j`, which is an equality for `i = j`; the resulting bound is the same.
 * Equality case (`F_ket0_ketPlus`): the paper states it; here it is a direct computation with
   2×2 matrices.

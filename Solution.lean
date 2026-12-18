@@ -268,9 +268,9 @@ are the chain of inequalities displayed in the proof:
 `F(ρ,σ) ≤ Tr(σρ²) - Tr(σρ)² ≤ Tr(ρσ)(1 - Tr(ρσ)) ≤ 1/4`.
 
 **Lean proof vs written proof:** not significantly different: the paper's computation in the
-eigenbasis of `ρ`.  Two small differences: the Lean proof does not first reduce to pure `ρ`, as
-the written proof announces, and it does not separate the terms `i = j` of the double sum
-(`Bargmann/AppE.lean`). -/
+eigenbasis of `ρ`, for an arbitrary state `ρ`.  One small difference: the Lean proof does not
+separate the terms `i = j` of the double sum; it bounds all of them by `|σ_ij|² ≤ s_i s_j`,
+an equality for `i = j` (`Bargmann/AppE.lean`). -/
 theorem prop_fourth_order {d : Type*} [Fintype d] [DecidableEq d] (ρ σ : Matrix d d ℂ)
     (hρ : ρ.PosSemidef) (hρ1 : ρ.trace = 1) (hσ : σ.PosSemidef) (hσ1 : σ.trace = 1) :
     (F ρ σ).im = 0 ∧ (F ρ σ).re ≤ 1 / 4 ∧

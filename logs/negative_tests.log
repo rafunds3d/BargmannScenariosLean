@@ -1,5 +1,5 @@
-===== Negative tests ('testing the test'), run on 2026-11-29 06:07:17 UTC
-sources: Challenge.lean 862ad2c38c6dfd4c..., Solution.lean 23b8e2d252e9b1fc..., Bargmann/Defs.lean 1bd6f86ba1574805...
+===== Negative tests ('testing the test'), run on 2026-12-18 13:54:56 UTC
+sources: Challenge.lean 717ac52bf2d41db2..., Solution.lean 3e16248d386abec6..., Bargmann/Defs.lean 1bd6f86ba1574805...
 
 ===== N1: a hypothesis of one statement is changed
     156c156

@@ -1,5 +1,19 @@
-name = "SorryDemo"
-defaultTargets = ["SorryDemo"]
+name = "BargmannLean"
+defaultTargets = ["Bargmann", "Solution"]
 
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The library: definitions (Bargmann/Defs.lean) and all proofs.
 [[lean_lib]]
-name = "SorryDemo"
+name = "Bargmann"
+
+# The statements of the paper, without proofs (every proof is `sorry`).
+[[lean_lib]]
+name = "Challenge"
+
+# The same statements, proved from the library.
+[[lean_lib]]
+name = "Solution"
