@@ -32,7 +32,7 @@
 
 \title{Machine-checked proofs in Lean~4}
 \author{Supplementary note to ``Bargmann Scenarios''}
-\date{29 November 2026}
+\date{18 December 2026}
 
 \begin{document}
 \maketitle
@@ -155,8 +155,8 @@ able to repeat the run. The repository fixes the versions of all software (Lean~
 Mathlib~v4.36.0) and contains a script, \lean{verify.sh}, that deletes our earlier build
 products, rebuilds and checks the code in a sandbox under the strict setting, and writes a log
 that includes cryptographic hashes of the checked files. The log provided is that of a run of
-29~November 2026 on a Linux virtual machine (x86-64, four cores, $16$~GB of memory), launched by
-the AI system that wrote the proofs (see Sec.~\ref{sec:trust}). Given a compiled copy of Mathlib,
+18~December 2026 on a Linux virtual machine (x86-64, two cores, $8$~GB of memory), made by an AI
+system (Claude) during a review of the repository. Given a compiled copy of Mathlib,
 the run takes about five minutes, and we encourage readers to repeat it.
 
 \emph{5.~The checker: can Lean itself be wrong?} Only a small part of Lean has to be trusted, its

@@ -76,7 +76,7 @@ any machine-checked proof. The table gives the short answers,
 | 1 | The assumptions: did Lean let anything through that it should not? | No `sorry` and no added axiom. Each of the 19 statements, and each of the 123 theorems and lemmas of the library, depends only on the three standard axioms. |
 | 2 | The words: does every symbol mean what we want it to mean? | The 13 definitions used in the statements are in one file of 123 lines, to be read by a human ([step 1](#step-1-the-definitions-bargmanndefslean)). Two statements test the definitions of Δ and of ℑ(𝒲) against the formulas of the paper. |
 | 3 | The question: is the sentence that was proved the one we care about? | The 19 statements are in one file, without proofs, to be read by a human ([step 2](#step-2-the-statements-challengelean)). The comparator certifies that the proofs prove literally these statements, and it rejects three deliberately corrupted copies of the proofs. |
-| 4 | The run: who ran the check, and on what? | One script, pinned versions, a sandbox, and a log that starts with the hashes of the checked files. The logs provided are those of runs of 29 November 2026. You can repeat them ([section 6](#6-how-to-run-the-checks-yourself)). |
+| 4 | The run: who ran the check, and on what? | One script, pinned versions, a sandbox, and a log that starts with the hashes of the checked files. The logs provided are those of runs of 18 December 2026. You can repeat them ([section 6](#6-how-to-run-the-checks-yourself)). |
 | 5 | The checker: can Lean itself be wrong? | Six checkers accept the 19 statements and everything they depend on: Lean's kernel, a hardened build of it, and four other kernels (`lean4lean`, `nanoda`, `con-leche`, `con-ron`). |
 
 ## 2. The results that are covered
@@ -684,10 +684,12 @@ Notes.
 
 ## 7. What was run, and the results
 
-All runs were made on 29 November 2026 with Lean 4.36.0 and Mathlib v4.36.0, by the AI system that
-wrote the code, in a disposable Linux cloud machine (x86-64, 4 cores, 16 GB). They were made in a
-fresh copy of the files of this repository, to which only the Mathlib packages with their
-compiled files had been added. Please repeat them on your own machine before relying on them.
+All runs were made on 18 December 2026 with Lean 4.36.0 and Mathlib v4.36.0, by an AI system
+(Claude, by Anthropic) during a review of this repository, in a disposable Linux cloud machine
+(x86-64, 2 cores, 8 GB). They were made in a fresh copy of the files of this repository, with
+Mathlib compiled from source at the pinned version. An earlier set of runs, of 29 November 2026,
+gave the same results; its logs are in the history of the repository. Please repeat the runs on
+your own machine before relying on them.
 
 | Question | Check | Result | Evidence |
 |---|---|---|---|
@@ -721,7 +723,7 @@ Two more runs go beyond the 19 statements.
 | `Bargmann/*.lean`, `Bargmann.lean` | The proofs. `Basic`, `Chain`, `MainTheorem`, `RepeatedLetters`, `Split` and `Examples` cover the main text and App. C; `Geometry` covers App. A and B; `Spectral`, `AppD` and `AppE` cover App. D and E. The header of each file relates it to the written proofs. |
 | `comparator.json` | What `lake comparator` checks: the 19 theorem names and the three permitted axioms. |
 | `verify.sh`, `scripts/` | The verification script, the negative tests, the axiom list and the kernel replay of the whole library, the toy example, and the generator of `Solution.lean`. |
-| `logs/` | The logs of the runs of 29 November 2026 on the present files. |
+| `logs/` | The logs of the runs of 18 December 2026 on the present files. |
 | `demo/sorry/` | The toy project behind `logs/sorry_demo.log`. |
 | `docs/` | `certificate.pdf`: the appendix on Lean of the paper, in its full form, with references. `certificate.tex` and `lean_refs.bib` are its sources. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | The project configuration, with pinned versions. |

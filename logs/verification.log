@@ -1,6 +1,6 @@
 ===== Lean certificate of 'Bargmann Scenarios': verification log
-date (UTC): 2026-11-29 05:57:37
-system:     Linux 6.18.44-fc-v880 x86_64, 4 cores, 16 GB RAM
+date (UTC): 2026-12-18 13:48:11
+system:     Linux 6.18.44-fc-v2836 x86_64, 2 cores, 8 GB RAM
 lean:       Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 lake:       Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 bwrap:      bubblewrap 0.9.0
@@ -13,10 +13,10 @@ mathlib:    v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 b5ae09892a5bf26d8d9669e95a729931424d99e5a20c71ac570b5e2b38704d71  lake-manifest.json
 594e1007650681444be8664297a15138c79e5b4a72064e4be39eb8c0b7adcc01  comparator.json
 801c2ddded2b6290be93e438419435d1d6e11af6ed0729c17a976c870e751551  Bargmann.lean
-862ad2c38c6dfd4c57ae96f09cbfceef39f80bc9d9e4e0561b9041a1af241aea  Challenge.lean
-23b8e2d252e9b1fcb9555390cae030ce24278825c5e30e5a3a05589f84a9eb61  Solution.lean
+717ac52bf2d41db2da40a12c3810821b2d40a2f155b3b9541e3b80b415e6df12  Challenge.lean
+3e16248d386abec6b078908b6adb336f6afc91199e85600a2ba9a95e5c9b20c5  Solution.lean
 9ee5be0dc29d9acbf15d45ffce644677c2ad08afe725635c17ea866415900d93  Bargmann/AppD.lean
-496268dd1bc162cc6f4a4405108173231a1ea4d71e68e7c17759253161127ebd  Bargmann/AppE.lean
+6ce483f25944fd0e61959b33440843bc93aedb4c6ec0591f6b7264f62a0b744c  Bargmann/AppE.lean
 53830e84120e8ff7d08f12c90b8706a9cc9caa411d4038dee8c17f5e6dfebcbd  Bargmann/Basic.lean
 9db1966dd13a8a495eba433e3956825390be90170ad87312fc05d070519d023d  Bargmann/Chain.lean
 1bd6f86ba1574805a0e73cea3ec7d4e39a95cf81dfa315687abf7cbfceeb3f1d  Bargmann/Defs.lean
@@ -31,97 +31,97 @@ e0644ad435acb8f44e3a8c12262c35e2a78430e641a793da0d1ba56587ea9165  Bargmann/Split
 removed .lake/build
 
 ===== 1. lake comparator --paranoid
-[05:57:41] Resolving dependencies
-[05:57:41] Building Challenge
-[05:57:46] ⚠ [5644/5648] Built Bargmann.Defs (2.8s)
-[05:57:46] ⚠ [5645/5648] Ran Bargmann.Defs:irArts
-[05:57:48] ⚠ [5646/5648] Built Challenge (2.4s)
-[05:57:48] warning: Challenge.lean:55:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:68:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:82:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:95:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:107:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:120:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:131:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:144:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:157:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:170:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:185:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:197:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:209:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:223:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:244:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:261:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:275:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:289:8: declaration uses `sorry`
-[05:57:48] warning: Challenge.lean:303:8: declaration uses `sorry`
-[05:57:48] Build completed successfully (5648 jobs).
-[05:57:53] Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_set, Paper.appE_valid_on_hull, Paper.appE_functional, Paper.prop_fourth_order, Paper.prop_fourth_order_equality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
-[05:57:53] Building Solution
-[05:57:55] ⚠ [5644/5672] Replayed Bargmann.Defs
-[05:57:55] ⚠ [5645/5672] Ran Bargmann.Defs:irArts
-[05:57:58] ✔ [5648/5672] Built Bargmann.Basic (2.0s)
-[05:58:01] ✔ [5650/5672] Built Bargmann.Chain (2.5s)
-[05:58:03] ✔ [5652/5672] Built Bargmann.Spectral (2.6s)
-[05:58:04] ✔ [5654/5672] Built Bargmann.MainTheorem (3.4s)
-[05:58:07] ⚠ [5656/5672] Built Bargmann.Geometry (3.2s)
-[05:58:07] ⚠ [5657/5672] Ran Bargmann.Geometry:irArts
-[05:58:07] ✔ [5658/5672] Built Bargmann.RepeatedLetters (2.5s)
-[05:58:08] ✔ [5660/5672] Built Bargmann.AppE (3.5s)
-[05:58:09] ✔ [5662/5672] Built Bargmann.Split (1.9s)
-[05:58:10] ✔ [5664/5672] Built Bargmann.Examples (3.7s)
-[05:58:12] ⚠ [5666/5672] Built Bargmann.AppD (5.2s)
-[05:58:12] ⚠ [5667/5672] Ran Bargmann.AppD:irArts
-[05:58:14] ✔ [5668/5672] Built Bargmann (2.1s)
-[05:58:16] ✔ [5670/5672] Built Solution (2.5s)
-[05:58:17] Build completed successfully (5672 jobs).
-[05:58:45] Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_set, Paper.appE_valid_on_hull, Paper.appE_functional, Paper.prop_fourth_order, Paper.prop_fourth_order_equality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
-[05:58:45] Running Lean paranoid kernel on solution
-[05:59:46] Lean paranoid kernel accepts the solution
-[05:59:46] Running lean4lean kernel on solution
-[06:00:43] checked 39384 declarations
-[06:00:43] lean4lean kernel accepts the solution
-[06:00:43] Running nanoda kernel on solution
-[06:00:54] nanoda kernel accepts the solution
-[06:00:54] Running con-leche kernel on solution
-[06:00:55] con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-[06:00:55] con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-[06:01:20] con-leche: accepted 39383 declarations (--verified)
-[06:01:20] con-leche kernel accepts the solution
-[06:01:20] Running con-ron kernel on solution
-[06:01:22] con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-[06:01:22] con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-[06:01:58] con-ron: accepted 39383 declarations (--verified)
-[06:01:59] con-ron kernel accepts the solution
-[06:01:59] Running Lean default kernel on solution
-[06:02:49] Lean default kernel accepts the solution
-[06:02:49] Your solution is okay!
+[13:48:15] Resolving dependencies
+[13:48:15] Building Challenge
+[13:48:50] ⚠ [5644/5648] Built Bargmann.Defs (22s)
+[13:48:50] ⚠ [5645/5648] Ran Bargmann.Defs:irArts
+[13:48:52] ⚠ [5646/5648] Built Challenge (2.6s)
+[13:48:52] warning: Challenge.lean:55:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:68:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:82:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:95:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:107:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:120:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:131:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:144:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:157:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:170:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:185:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:197:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:209:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:223:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:244:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:261:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:275:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:289:8: declaration uses `sorry`
+[13:48:52] warning: Challenge.lean:303:8: declaration uses `sorry`
+[13:48:52] Build completed successfully (5648 jobs).
+[13:48:58] Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_set, Paper.appE_valid_on_hull, Paper.appE_functional, Paper.prop_fourth_order, Paper.prop_fourth_order_equality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+[13:48:58] Building Solution
+[13:49:01] ⚠ [5644/5672] Replayed Bargmann.Defs
+[13:49:01] ⚠ [5645/5672] Ran Bargmann.Defs:irArts
+[13:49:05] ✔ [5648/5672] Built Bargmann.Basic (3.5s)
+[13:49:07] ✔ [5650/5672] Built Bargmann.Chain (1.7s)
+[13:49:09] ✔ [5652/5672] Built Bargmann.Spectral (2.6s)
+[13:49:10] ✔ [5654/5672] Built Bargmann.MainTheorem (3.6s)
+[13:49:13] ⚠ [5656/5672] Built Bargmann.Geometry (3.5s)
+[13:49:15] ⚠ [5657/5672] Ran Bargmann.Geometry:irArts
+[13:49:15] ✔ [5658/5672] Built Bargmann.AppE (5.0s)
+[13:49:16] ✔ [5660/5672] Built Bargmann.RepeatedLetters (3.1s)
+[13:49:21] ✔ [5662/5672] Built Bargmann.Examples (4.9s)
+[13:49:21] ⚠ [5664/5672] Built Bargmann.AppD (5.8s)
+[13:49:21] ⚠ [5665/5672] Ran Bargmann.AppD:irArts
+[13:49:23] ✔ [5666/5672] Built Bargmann.Split (2.0s)
+[13:49:25] ✔ [5668/5672] Built Bargmann (2.1s)
+[13:49:27] ✔ [5670/5672] Built Solution (2.3s)
+[13:49:27] Build completed successfully (5672 jobs).
+[13:49:57] Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Paper.bargmann_examples, Paper.incoherent_definition, Paper.hull_chain, Paper.appA_convex_cone, Paper.appA_pointed, Paper.appB_star_shaped, Paper.appB_hadamard, Paper.thm_main, Paper.C_eq_polytope_subset_H, Paper.prop_uniform_multiplicity, Paper.split_relaxation, Paper.split_exists, Paper.midpoint_example, Paper.six_word_example, Paper.appD_quantum_set, Paper.appE_valid_on_hull, Paper.appE_functional, Paper.prop_fourth_order, Paper.prop_fourth_order_equality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+[13:49:57] Running Lean paranoid kernel on solution
+[13:50:56] Lean paranoid kernel accepts the solution
+[13:50:56] Running lean4lean kernel on solution
+[13:51:53] checked 39384 declarations
+[13:51:53] lean4lean kernel accepts the solution
+[13:51:53] Running nanoda kernel on solution
+[13:52:12] nanoda kernel accepts the solution
+[13:52:12] Running con-leche kernel on solution
+[13:52:14] con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+[13:52:14] con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+[13:52:56] con-leche: accepted 39383 declarations (--verified)
+[13:52:56] con-leche kernel accepts the solution
+[13:52:56] Running con-ron kernel on solution
+[13:52:57] con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+[13:52:57] con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+[13:53:51] con-ron: accepted 39383 declarations (--verified)
+[13:53:52] con-ron kernel accepts the solution
+[13:53:52] Running Lean default kernel on solution
+[13:54:52] Lean default kernel accepts the solution
+[13:54:52] Your solution is okay!
 exit code of 'lake comparator --paranoid': 0
 
 ===== 2. #print axioms for every statement of Challenge.lean, as proved in Solution.lean
-[06:02:51] 'Paper.bargmann_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.incoherent_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.hull_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appA_convex_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appA_pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appB_star_shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appB_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.C_eq_polytope_subset_H' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.prop_uniform_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.split_relaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.midpoint_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.six_word_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appD_quantum_set' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appE_valid_on_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.appE_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.prop_fourth_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-[06:02:51] 'Paper.prop_fourth_order_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.bargmann_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.incoherent_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.hull_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appA_convex_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appA_pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appB_star_shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appB_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.C_eq_polytope_subset_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.prop_uniform_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.split_relaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.midpoint_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.six_word_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appD_quantum_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appE_valid_on_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.appE_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.prop_fourth_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+[13:54:55] 'Paper.prop_fourth_order_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit code of '#print axioms': 0
 
 ===== Summary (0 means accepted)
 lake comparator --paranoid: 0
 #print axioms:              0
 lake check --paranoid:      not run
-finished (UTC): 2026-11-29 06:02:52
+finished (UTC): 2026-12-18 13:54:56
