@@ -536,13 +536,6 @@ the bound |σᵢⱼ|² ≤ sᵢ sⱼ, hence F ≤ Tr(σρ²) − μ² ≤ Tr(σ�
 * *Difference.* The paper splits the double sum ∑ λᵢ(1−λⱼ)|σᵢⱼ|² into its diagonal terms
   i = j and the rest, and bounds the off-diagonal terms. The Lean proof bounds all the terms at
   once by |σᵢⱼ|² ≤ sᵢ sⱼ, which is an equality for i = j. The resulting bound is the same.
-* *A note on the comments in the code.* The comments on Proposition 4 in `Challenge.lean`,
-  `Solution.lean` and `AppE.lean` name a second difference: a reduction to pure ρ that
-  the written proof announces and that the Lean proof does not make. They refer to an earlier
-  draft, whose proof opened with "take ρ pure without loss of generality". The paper does not
-  contain this sentence: its proof treats an arbitrary state ρ, as the Lean proof does. The
-  comments are left as they were, so that these three files remain, byte for byte, the files
-  whose hashes are recorded in the logs.
 * *Additions.* That F(ρ,σ) is a real number is part of the Lean statement. The three facts that
   the paper uses without proof are proved: |σᵢⱼ|² ≤ sᵢ sⱼ for a positive semidefinite σ, ρ² ≤ ρ
   for a state, and Tr(XY) ≥ 0 for positive semidefinite X and Y.
